@@ -1,152 +1,215 @@
-🎓 Student Course Portal – Microservices Project
+# 🎓 Student Course Portal – Microservices Project
 
-This project implements a Student Course Portal using a complete Microservices Architecture.
-Each microservice runs independently, has its own H2 database, and communicates via REST APIs.
+**Author:** *Fathima Sameerah ICT21911*  
 
-📌 Microservices Overview
-Service Name	Port
-Student Service	8081
-Course Service	8082
-Enrollment Service	8083
-Result Service	8084
-Notification Service	8085
+This project implements a **Student Course Portal** using **Microservices Architecture**.  
+Each service runs independently, has its own **H2 database**, and communicates via **REST APIs**.
 
-Each service contains its own controller, service layer, repository, and entity classes.
+---
 
-✔️ Prerequisites
+## 📌 Microservices Overview
 
-Make sure you have installed:
+| Service Name         | Port |
+|----------------------|------|
+| Student Service      | 8081 |
+| Course Service       | 8082 |
+| Enrollment Service   | 8083 |
+| Result Service       | 8084 |
+| Notification Service | 8085 |
 
-Java 17
+---
 
-Check version
+## ✔️ Prerequisites
 
+Ensure the following are installed:
+
+### **Java 17**
+```sh
 java -version
+````
 
-Maven
+### **Maven**
 
-Check version
-
+```sh
 mvn -version
+```
 
-VS Code Extensions (Recommended)
+### **Recommended VS Code Extensions**
 
-Spring Boot Extension Pack
+* Spring Boot Extension Pack
+* Maven for Java
+* Java Developer Pack
+* H2 Database Tools
 
-Maven for Java
+---
 
-Java Developer Pack
+## 🗄️ H2 Database Consoles
 
-H2 Database
+Each microservice uses its own in-memory H2 database.
 
-🗄️ H2 Database Console
+| Service      | H2 Console URL                                                       |
+| ------------ | -------------------------------------------------------------------- |
+| Student      | [http://localhost:8081/h2-console](http://localhost:8081/h2-console) |
+| Course       | [http://localhost:8082/h2-console](http://localhost:8082/h2-console) |
+| Enrollment   | [http://localhost:8083/h2-console](http://localhost:8083/h2-console) |
+| Result       | [http://localhost:8084/h2-console](http://localhost:8084/h2-console) |
+| Notification | [http://localhost:8085/h2-console](http://localhost:8085/h2-console) |
 
-Each microservice uses an in-memory H2 database.
+---
 
-Service	H2 Console URL
-Student	http://localhost:8081/h2-console
+## 🚀 Running the Microservices
 
-Course	http://localhost:8082/h2-console
+⚠️ **Important:** Open each microservice in its own terminal window and run separately.
 
-Enrollment	http://localhost:8083/h2-console
+---
 
-Result	http://localhost:8084/h2-console
+### **1️⃣ Student Service (Port 8081)**
 
-Notification	http://localhost:8085/h2-console
-🚀 Running Each Microservice
+Navigate to:
 
-⚠ Important: Open each microservice folder in a separate VS Code terminal and run individually.
-
-1️⃣ Student Service (8081)
-
-Folder:
-
+```
 student-service/
-
+```
 
 Run:
 
+```sh
 mvn spring-boot:run
+```
 
-2️⃣ Course Service (8082)
+---
 
-Folder:
+### **2️⃣ Course Service (Port 8082)**
 
+Navigate to:
+
+```
 course-service/
-
+```
 
 Run:
 
+```sh
 mvn spring-boot:run
+```
 
-3️⃣ Enrollment Service (8083)
+---
 
-Folder:
+### **3️⃣ Enrollment Service (Port 8083)**
 
+Navigate to:
+
+```
 enrollment-service/
-
+```
 
 Run:
 
+```sh
 mvn spring-boot:run
+```
 
+⚠️ Start **Student Service** and **Course Service** first because Enrollment depends on them.
 
-⚠ Start Student (8081) and Course (8082) first because Enrollment calls them.
+---
 
-4️⃣ Result Service (8084)
+### **4️⃣ Result Service (Port 8084)**
 
-Folder:
+Navigate to:
 
+```
 result-service/
-
+```
 
 Run:
 
+```sh
 mvn spring-boot:run
+```
 
-5️⃣ Notification Service (8085)
+---
 
-Folder:
+### **5️⃣ Notification Service (Port 8085)**
 
+Navigate to:
+
+```
 notification-service/
-
+```
 
 Run:
 
+```sh
 mvn spring-boot:run
+```
 
-🧪 Testing APIs using Postman
-📘 Student Service
-Method	Endpoint	Description
-GET	/students	Get all students
-POST	/students	Add new student
-GET	/students/{id}	Get student by ID
-📗 Course Service
-Method	Endpoint	Description
-GET	/courses	Get all courses
-POST	/courses	Add new course
-GET	/courses/{id}	Get course by ID
-📙 Enrollment Service
-Method	Endpoint	Description
-POST	/enrollments	Enroll a student
-GET	/enrollments/student/{id}	Get enrollments for student
-📕 Result Service
-Method	Endpoint	Description
-POST	/results	Add a result
-GET	/results/student/{id}	Get results of a student
-📫 Notification Service
-Method	Endpoint	Description
-POST	/notify/enrollment	Send enrollment notification
-🎯 Summary
+---
 
-This microservice project demonstrates:
+## 🧪 API Testing (Postman)
 
-Independent services with separate databases
+### 📘 **Student Service**
 
-REST-based inter-service communication
+| Method | Endpoint         | Description       |
+| ------ | ---------------- | ----------------- |
+| GET    | `/students`      | Get all students  |
+| POST   | `/students`      | Add a new student |
+| GET    | `/students/{id}` | Get student by ID |
 
-H2 in-memory DB usage
+---
 
-Easy testing via Postman
+### 📗 **Course Service**
 
-Clean Microservices architecture suitable for learning & extension
+| Method | Endpoint        | Description      |
+| ------ | --------------- | ---------------- |
+| GET    | `/courses`      | Get all courses  |
+| POST   | `/courses`      | Add a course     |
+| GET    | `/courses/{id}` | Get course by ID |
+
+---
+
+### 📙 **Enrollment Service**
+
+| Method | Endpoint                    | Description                 |
+| ------ | --------------------------- | --------------------------- |
+| POST   | `/enrollments`              | Enroll a student            |
+| GET    | `/enrollments/student/{id}` | Get a student's enrollments |
+
+---
+
+### 📕 **Result Service**
+
+| Method | Endpoint                | Description              |
+| ------ | ----------------------- | ------------------------ |
+| POST   | `/results`              | Add a result             |
+| GET    | `/results/student/{id}` | Get results of a student |
+
+---
+
+### 📫 **Notification Service**
+
+| Method | Endpoint             | Description                  |
+| ------ | -------------------- | ---------------------------- |
+| POST   | `/notify/enrollment` | Send enrollment notification |
+
+---
+
+## 🎯 Summary
+
+This project demonstrates:
+
+* Independent microservices
+* Communication via REST
+* Individual H2 databases
+* Clean architecture for learning & extension
+* Easy API testing with Postman
+
+---
+
+```
+
+If you want, I can also add:
+✅ Architecture diagram  
+✅ API examples with JSON bodies  
+✅ Screenshots section  
+Just tell me Samee sweet! 😊
+```
