@@ -204,12 +204,3 @@ This project demonstrates:
 * Easy API testing with Postman
 
 ---
-
-```
-
-If you want, I can also add:
-✅ Architecture diagram  
-✅ API examples with JSON bodies  
-✅ Screenshots section  
-Just tell me Samee sweet! 😊
-```
